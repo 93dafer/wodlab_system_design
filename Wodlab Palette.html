@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wodlab — Violet Palette System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@300;400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background: #FAF8F5;
+      font-family: 'Geist', sans-serif;
+      color: #1A1714;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 40px 80px;
+    }
+
+    .header {
+      margin-bottom: 48px;
+      border-bottom: 1px solid #E8E4DE;
+      padding-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      color: #7C3AED;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -1.6px;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .lede {
+      font-size: 15px;
+      color: #6B6660;
+      max-width: 640px;
+      line-height: 1.55;
+    }
+
+    .section {
+      margin-bottom: 56px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1A1714;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #E8E4DE;
+    }
+
+    /* ── PRIMARY VIOLET SCALE ────────────────────────────────────── */
+    .scale {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 6px;
+    }
+
+    .swatch {
+      border-radius: 12px;
+      aspect-ratio: 1;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .swatch:hover {
+      transform: translateY(-3px);
+    }
+
+    .swatch .num {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .swatch .hex {
+      font-family: 'Geist Mono', monospace;
+      font-size: 10px;
+      font-weight: 500;
+      opacity: 0.85;
+      letter-spacing: -0.3px;
+    }
+
+    /* ── SEMANTIC GRID ─────────────────────────────────────────── */
+    .semantic-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .sem-card {
+      background: #fff;
+      border: 1px solid #E8E4DE;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sem-card .preview {
+      height: 80px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .sem-card .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sem-card .name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1A1714;
+      letter-spacing: -0.2px;
+    }
+
+    .sem-card .hex {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      color: #7C3AED;
+      font-weight: 500;
+    }
+
+    .sem-card .role {
+      font-size: 10px;
+      color: #6B6660;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* ── COMBOS / PAIRINGS ──────────────────────────────────────── */
+    .combos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .combo {
+      border-radius: 18px;
+      padding: 24px;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .combo .label-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .combo .label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .combo .big {
+      font-family: 'Geist Mono', monospace;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -2.5px;
+      line-height: 1;
+    }
+
+    .combo .desc {
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .combo .codes {
+      font-family: 'Geist Mono', monospace;
+      font-size: 10px;
+      opacity: 0.7;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ── COMPONENT PREVIEW ────────────────────────────────────── */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .preview-grid-dark {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .preview-subtitle {
+      font-size: 10px;
+      font-weight: 600;
+      color: #8B8170;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 24px 0 12px;
+    }
+
+    .pcard {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid #E8E4DE;
+    }
+
+    .pcard.dark {
+      background: #1A1625;
+      border-color: #2A2438;
+    }
+
+    .pcard.tinted {
+      background: #F5F1FB;
+      border-color: #E5DBF5;
+    }
+
+    .ptag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pscore {
+      font-family: 'Geist Mono', monospace;
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -2.4px;
+      line-height: 1;
+    }
+
+    .pmeta {
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    /* ── ACCESSIBILITY GRID ───────────────────────────────────── */
+    .a11y-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .a11y-row {
+      display: flex;
+      align-items: center;
+      border-radius: 12px;
+      padding: 14px 16px;
+      gap: 14px;
+    }
+
+    .a11y-row .text-block {
+      flex: 1;
+    }
+
+    .a11y-row .ttl {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      letter-spacing: -0.2px;
+    }
+
+    .a11y-row .sub {
+      font-size: 11px;
+      opacity: 0.7;
+    }
+
+    .a11y-row .ratio {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* ── TOKENS TABLE ────────────────────────────────────────── */
+    .tokens {
+      background: #FFFFFF;
+      border: 1px solid #E8E4DE;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .tok-row {
+      display: grid;
+      grid-template-columns: 28px 1.4fr 1fr 1fr 1.6fr;
+      gap: 18px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #F0EBE3;
+      font-size: 12px;
+      align-items: center;
+    }
+
+    .tok-row:last-child {
+      border-bottom: none;
+    }
+
+    .tok-row.head {
+      background: #FAF8F5;
+      font-weight: 600;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6B6660;
+    }
+
+    .tok-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .tok-name {
+      font-weight: 600;
+      color: #1A1714;
+    }
+
+    .tok-hex {
+      font-family: 'Geist Mono', monospace;
+      color: #7C3AED;
+      font-weight: 500;
+    }
+
+    .tok-use {
+      color: #6B6660;
+    }
+
+    .tok-tw {
+      font-family: 'Geist Mono', monospace;
+      color: #1A1714;
+      font-size: 11px;
+    }
+
+    /* ── ACCENT POPS ──────────────────────────────────────── */
+    .accent-pops {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .acc {
+      border-radius: 14px;
+      padding: 16px;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .acc .name {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .acc .hex {
+      font-family: 'Geist Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .acc .role {
+      font-size: 10px;
+      margin-top: 4px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="eyebrow">Wodlab · Color System</div>
+      <h1>Violet Performance Palette</h1>
+      <p class="lede">Una paleta construida sobre violeta como acento principal, cálidos neutros tipo arena para el
+        lienzo, y pops energéticos para señales de progreso, racha y celebración.</p>
+    </header>
+
+    <!-- VIOLET SCALE -->
+    <section class="section">
+      <div class="section-title">Primary · Violet Scale</div>
+      <div class="scale">
+        <div class="swatch" style="background:#FAF7FF;color:#3B2A57"><span class="num">50</span><span
+            class="hex">#FAF7FF</span></div>
+        <div class="swatch" style="background:#F0E8FB;color:#3B2A57"><span class="num">100</span><span
+            class="hex">#F0E8FB</span></div>
+        <div class="swatch" style="background:#E0CFF7;color:#3B2A57"><span class="num">200</span><span
+            class="hex">#E0CFF7</span></div>
+        <div class="swatch" style="background:#C5A8F0;color:#2D1F45"><span class="num">300</span><span
+            class="hex">#C5A8F0</span></div>
+        <div class="swatch" style="background:#A37BE5;color:#fff"><span class="num">400</span><span
+            class="hex">#A37BE5</span></div>
+        <div class="swatch" style="background:#8B5CF6;color:#fff"><span class="num">500</span><span
+            class="hex">#8B5CF6</span></div>
+        <div class="swatch" style="background:#7C3AED;color:#fff"><span class="num">600</span><span
+            class="hex">#7C3AED</span></div>
+        <div class="swatch" style="background:#6D28D9;color:#fff"><span class="num">700</span><span
+            class="hex">#6D28D9</span></div>
+        <div class="swatch" style="background:#5B21B6;color:#fff"><span class="num">800</span><span
+            class="hex">#5B21B6</span></div>
+        <div class="swatch" style="background:#3B1B7A;color:#fff"><span class="num">900</span><span
+            class="hex">#3B1B7A</span></div>
+        <div class="swatch" style="background:#1A0E3D;color:#C5A8F0"><span class="num">950</span><span
+            class="hex">#1A0E3D</span></div>
+      </div>
+    </section>
+
+    <!-- WARM NEUTRALS -->
+    <section class="section">
+      <div class="section-title">Neutrals · Warm Sand</div>
+      <div class="scale">
+        <div class="swatch" style="background:#FFFFFF;color:#1A1714;border:1px solid #E8E4DE"><span
+            class="num">0</span><span class="hex">#FFFFFF</span></div>
+        <div class="swatch" style="background:#FAF8F5;color:#1A1714"><span class="num">50</span><span
+            class="hex">#FAF8F5</span></div>
+        <div class="swatch" style="background:#F5F2EC;color:#1A1714"><span class="num">100</span><span
+            class="hex">#F5F2EC</span></div>
+        <div class="swatch" style="background:#EBE6DE;color:#1A1714"><span class="num">200</span><span
+            class="hex">#EBE6DE</span></div>
+        <div class="swatch" style="background:#D9D2C5;color:#1A1714"><span class="num">300</span><span
+            class="hex">#D9D2C5</span></div>
+        <div class="swatch" style="background:#B8AE9D;color:#1A1714"><span class="num">400</span><span
+            class="hex">#B8AE9D</span></div>
+        <div class="swatch" style="background:#8B8170;color:#fff"><span class="num">500</span><span
+            class="hex">#8B8170</span></div>
+        <div class="swatch" style="background:#6B6660;color:#fff"><span class="num">600</span><span
+            class="hex">#6B6660</span></div>
+        <div class="swatch" style="background:#4A463F;color:#fff"><span class="num">700</span><span
+            class="hex">#4A463F</span></div>
+        <div class="swatch" style="background:#2D2A26;color:#fff"><span class="num">800</span><span
+            class="hex">#2D2A26</span></div>
+        <div class="swatch" style="background:#1A1714;color:#D9D2C5"><span class="num">900</span><span
+            class="hex">#1A1714</span></div>
+      </div>
+    </section>
+
+    <!-- ACCENT POPS -->
+    <section class="section">
+      <div class="section-title">Accent Pops · Signal Colors</div>
+      <div class="accent-pops">
+        <div class="acc" style="background:#FFE8E0;color:#A8351A">
+          <div>
+            <div class="name">Streak Flame</div>
+            <div class="role">Racha activa, fuego</div>
+          </div>
+          <div class="hex">#FF6B3D</div>
+        </div>
+        <div class="acc" style="background:#E0F7EC;color:#0F6B47">
+          <div>
+            <div class="name">Success</div>
+            <div class="role">PRs, hitos, win</div>
+          </div>
+          <div class="hex">#10B981</div>
+        </div>
+        <div class="acc" style="background:#FFF4D6;color:#8A5A00">
+          <div>
+            <div class="name">Warning</div>
+            <div class="role">Faltas, alertas</div>
+          </div>
+          <div class="hex">#F59E0B</div>
+        </div>
+        <div class="acc" style="background:#FEE2E2;color:#9A1F1F">
+          <div>
+            <div class="name">Critical</div>
+            <div class="role">Errores, racha rota</div>
+          </div>
+          <div class="hex">#EF4444</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEMANTIC TOKENS -->
+    <section class="section">
+      <div class="section-title">Semantic · Surfaces & Roles</div>
+      <div class="semantic-grid">
+        <div class="sem-card">
+          <div class="preview" style="background:#FAF8F5"></div>
+          <div class="meta">
+            <div class="role">Background</div>
+            <div class="name">Canvas</div>
+            <div class="hex">#FAF8F5</div>
+          </div>
+        </div>
+        <div class="sem-card">
+          <div class="preview" style="background:#FFFFFF;border:1px solid #E8E4DE"></div>
+          <div class="meta">
+            <div class="role">Surface</div>
+            <div class="name">Card Primary</div>
+            <div class="hex">#FFFFFF</div>
+          </div>
+        </div>
+        <div class="sem-card">
+          <div class="preview" style="background:#F5F1FB;border:1px solid #E5DBF5"></div>
+          <div class="meta">
+            <div class="role">Surface</div>
+            <div class="name">Card Tinted</div>
+            <div class="hex">#F5F1FB</div>
+          </div>
+        </div>
+        <div class="sem-card">
+          <div class="preview" style="background:#1A1625"></div>
+          <div class="meta">
+            <div class="role">Surface</div>
+            <div class="name">Card Dark</div>
+            <div class="hex">#1A1625</div>
+          </div>
+        </div>
+        <div class="sem-card">
+          <div class="preview" style="background:#7C3AED"></div>
+          <div class="meta">
+            <div class="role">Action</div>
+            <div class="name">Primary</div>
+            <div class="hex">#7C3AED</div>
+          </div>
+        </div>
+        <div class="sem-card">
+          <div class="preview" style="background:#1A1714"></div>
+          <div class="meta">
+            <div class="role">Text</div>
+            <div class="name">Primary</div>
+            <div class="hex">#1A1714</div>
+          </div>
+        </div>
+        <div class="sem-card">
+          <div class="preview" style="background:#6B6660"></div>
+          <div class="meta">
+            <div class="role">Text</div>
+            <div class="name">Secondary</div>
+            <div class="hex">#6B6660</div>
+          </div>
+        </div>
+        <div class="sem-card">
+          <div class="preview" style="background:#B8AE9D"></div>
+          <div class="meta">
+            <div class="role">Text</div>
+            <div class="name">Tertiary</div>
+            <div class="hex">#B8AE9D</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBOS -->
+    <section class="section">
+      <div class="section-title">Pairings · In Context</div>
+      <div class="combos">
+        <!-- LIGHT -->
+        <div class="combo" style="background:#FFFFFF;color:#1A1714;border:1px solid #E8E4DE">
+          <div>
+            <div class="label-row">
+              <div
+                style="width:24px;height:24px;border-radius:6px;background:#7C3AED;display:flex;align-items:center;justify-content:center">
+                <span style="color:#fff;font-size:12px">⚡</span></div>
+              <span class="label" style="color:#8B8170">Wodlab Score</span>
+            </div>
+          </div>
+          <div>
+            <div class="big" style="color:#1A1714">639</div>
+            <div class="desc" style="color:#6B6660">Better than <span style="color:#7C3AED;font-weight:600">58%</span>
+              of athletes.</div>
+          </div>
+          <div class="codes">
+            <span>BG #FFFFFF</span>
+            <span>FG #1A1714</span>
+            <span>ACC #7C3AED</span>
+          </div>
+        </div>
+
+        <!-- TINTED -->
+        <div class="combo" style="background:#F5F1FB;color:#3B1B7A;border:1px solid #E5DBF5">
+          <div>
+            <div class="label-row">
+              <div
+                style="width:24px;height:24px;border-radius:6px;background:#7C3AED;display:flex;align-items:center;justify-content:center">
+                <span style="color:#fff;font-size:12px">⚡</span></div>
+              <span class="label" style="color:#7C3AED">Tinted Mode</span>
+            </div>
+          </div>
+          <div>
+            <div class="big" style="color:#3B1B7A">639</div>
+            <div class="desc" style="color:#6D28D9">Modo tonal. Para <span style="font-weight:600">moments</span>
+              destacados.</div>
+          </div>
+          <div class="codes">
+            <span>BG #F5F1FB</span>
+            <span>FG #3B1B7A</span>
+            <span>ACC #7C3AED</span>
+          </div>
+        </div>
+
+        <!-- DARK -->
+        <div class="combo" style="background:#1A1625;color:#fff">
+          <div>
+            <div class="label-row">
+              <div
+                style="width:24px;height:24px;border-radius:6px;background:#A37BE5;display:flex;align-items:center;justify-content:center">
+                <span style="color:#1A1625;font-size:12px;font-weight:700">⚡</span></div>
+              <span class="label" style="color:#C5A8F0">Dark Surface</span>
+            </div>
+          </div>
+          <div>
+            <div class="big" style="color:#fff">639</div>
+            <div class="desc" style="color:#C5A8F0">Para focus mode <span style="color:#A37BE5;font-weight:600">o
+                nocturnal</span>.</div>
+          </div>
+          <div class="codes" style="opacity:0.6">
+            <span>BG #1A1625</span>
+            <span>FG #FFFFFF</span>
+            <span>ACC #A37BE5</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENT PREVIEWS -->
+    <section class="section">
+      <div class="section-title">Components · Real Application</div>
+      <div class="preview-grid">
+
+        <!-- White card · Score (Violet) -->
+        <div class="pcard">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div
+                style="width:36px;height:36px;border-radius:10px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(124,58,237,0.35)">
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                  <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="white" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;color:#8B8170;letter-spacing:0.14em;text-transform:uppercase">Wodlab
+                Score</span>
+            </div>
+          </div>
+          <div class="pscore" style="color:#1A1714">639</div>
+          <div class="pmeta" style="color:#6B6660">Better than <span style="color:#7C3AED;font-weight:600">58%</span> of
+            athletes</div>
+          <div
+            style="margin-top:14px;display:inline-flex;align-items:center;gap:5px;background:#F0E8FB;border:1px solid #E0CFF7;border-radius:20px;padding:5px 12px">
+            <span style="font-size:10px;color:#7C3AED">↑</span>
+            <span style="font-size:10px;color:#7C3AED;font-weight:600">Top 15% this week</span>
+          </div>
+        </div>
+
+        <!-- Tinted card · Streak (Coral) -->
+        <div class="pcard" style="background:#FFF4EE;border:1px solid #FFD9C5">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div
+                style="width:36px;height:36px;border-radius:10px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(255,107,43,0.35)">
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                  <path d="M12 3c0 5-4 6-4 10a4 4 0 008 0c0-2-1-3-2-4 0 2-1 3-2 3 0-3 4-4 0-9z" fill="white" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;color:#A8351A;letter-spacing:0.14em;text-transform:uppercase">Streak</span>
+            </div>
+            <span
+              style="font-size:10px;background:#FFE8E0;color:#A8351A;padding:3px 10px;border-radius:20px;font-weight:600">On
+              Fire</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <div class="pscore" style="color:#1A1714">6</div>
+            <span style="font-size:16px;color:#A8351A;font-weight:500">weeks</span>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:18px">
+            <div style="flex:1;height:6px;border-radius:3px;background:#FF6B2B"></div>
+            <div style="flex:1;height:6px;border-radius:3px;background:#FF6B2B"></div>
+            <div style="flex:1;height:6px;border-radius:3px;background:#FF6B2B"></div>
+            <div style="flex:1;height:6px;border-radius:3px;background:#FFD9C5"></div>
+            <div style="flex:1;height:6px;border-radius:3px;background:#FF6B2B"></div>
+            <div style="flex:1;height:6px;border-radius:3px;background:#FF6B2B"></div>
+            <div style="flex:1;height:6px;border-radius:3px;background:#FFD9C5"></div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:6px">
+            <span style="flex:1;text-align:center;font-size:9px;color:#C97A5C">M</span>
+            <span style="flex:1;text-align:center;font-size:9px;color:#C97A5C">T</span>
+            <span style="flex:1;text-align:center;font-size:9px;color:#C97A5C">W</span>
+            <span style="flex:1;text-align:center;font-size:9px;color:#C97A5C">T</span>
+            <span style="flex:1;text-align:center;font-size:9px;color:#C97A5C">F</span>
+            <span style="flex:1;text-align:center;font-size:9px;color:#C97A5C">S</span>
+            <span style="flex:1;text-align:center;font-size:9px;color:#C97A5C">S</span>
+          </div>
+        </div>
+
+        <!-- Outline card · This Month (Violet) -->
+        <div class="pcard" style="background:#FAF8F5">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <span
+              style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;color:#8B8170;letter-spacing:0.14em;text-transform:uppercase">This
+              Month</span>
+            <div
+              style="width:36px;height:36px;border-radius:10px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(124,58,237,0.35)">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="white" stroke-width="2" />
+                <path d="M4 10h16M9 3v4M15 3v4" stroke="white" stroke-width="2" stroke-linecap="round" />
+                <circle cx="12" cy="14" r="1.5" fill="white" />
+              </svg>
+            </div>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:6px">
+            <div class="pscore" style="color:#1A1714">11</div>
+            <span style="font-size:14px;color:#8B8170;font-weight:500">classes</span>
+          </div>
+          <div class="pmeta" style="color:#6B6660;margin-top:10px">vs <span
+              style="color:#10B981;font-weight:600">+2</span> mes anterior</div>
+        </div>
+
+        <!-- Lifetime card · Trophy (Amber) -->
+        <div class="pcard" style="background:#FFFBF0;border:1px solid #FBE8B8">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <span
+              style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;color:#92400E;letter-spacing:0.14em;text-transform:uppercase">Lifetime</span>
+            <div
+              style="width:36px;height:36px;border-radius:10px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(245,158,11,0.35)">
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <path d="M6 4h12v3a4 4 0 01-4 4h-4a4 4 0 01-4-4V4z" fill="white" />
+                <path d="M3 5h3v3H5a2 2 0 01-2-2V5zM18 5h3v1a2 2 0 01-2 2h-1V5z" fill="white" />
+                <rect x="9" y="11" width="6" height="4" fill="white" />
+                <rect x="7" y="15" width="10" height="2" rx="1" fill="white" />
+                <rect x="6" y="18" width="12" height="2" rx="1" fill="white" />
+              </svg>
+            </div>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:6px">
+            <div class="pscore" style="color:#1A1714">247</div>
+            <span style="font-size:14px;color:#92400E;font-weight:500">workouts</span>
+          </div>
+          <div class="pmeta" style="color:#6B6660;margin-top:10px">PR <span
+              style="color:#92400E;font-weight:600">3</span> esta semana</div>
+        </div>
+
+      </div>
+
+      <div class="preview-subtitle">Dark Mode · Wodlab Stats</div>
+      <div class="preview-grid-dark">
+
+        <!-- Dark · Score card -->
+        <div class="pcard"
+          style="background:#0F0F0F;border:1px solid #1F1F1F;padding:18px;position:relative;overflow:hidden">
+          <div
+            style="position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%, rgba(163,123,229,0.12) 0%, transparent 60%);pointer-events:none">
+          </div>
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;position:relative">
+            <div style="display:flex;align-items:center;gap:8px">
+              <div
+                style="width:28px;height:28px;border-radius:8px;background:#A37BE5;display:flex;align-items:center;justify-content:center;color:#0F0F0F;font-size:13px;font-weight:700">
+                ⚡</div>
+              <div style="display:flex;flex-direction:column;gap:2px">
+                <span
+                  style="font-family:'Geist',sans-serif;font-size:9px;font-weight:600;color:#7A7570;letter-spacing:0.1em;text-transform:uppercase;line-height:1">Wodlab
+                  Score</span>
+                <span
+                  style="font-family:'Geist',sans-serif;font-size:11px;font-weight:600;color:#A8A29C;line-height:1">Building
+                  Fast</span>
+              </div>
+            </div>
+            <div
+              style="width:24px;height:24px;border-radius:50%;border:1px solid #2A2A2A;display:flex;align-items:center;justify-content:center;font-family:'Geist',sans-serif;font-size:10px;color:#5A5550;font-weight:600">
+              i</div>
+          </div>
+          <div
+            style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px;position:relative">
+            <div>
+              <div
+                style="font-family:'Sora',sans-serif;font-weight:700;font-size:54px;line-height:1;letter-spacing:-2px;color:#F0EDE8">
+                639</div>
+              <div style="font-family:'Geist',sans-serif;font-size:11px;color:#7A7570;margin-top:6px">Better than <span
+                  style="color:#A37BE5;font-weight:600">58%</span></div>
+            </div>
+            <div style="position:relative;width:64px;height:64px;flex-shrink:0">
+              <svg style="transform:rotate(-90deg)" width="64" height="64">
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#1F1F1F" stroke-width="6" />
+                <circle cx="32" cy="32" r="28" fill="none" stroke="#A37BE5" stroke-width="6" stroke-linecap="round"
+                  stroke-dasharray="175.9" stroke-dashoffset="73.9" />
+              </svg>
+              <div
+                style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                <span
+                  style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#F0EDE8;line-height:1">58</span>
+                <span
+                  style="font-family:'Geist',sans-serif;font-size:6px;color:#5A5550;letter-spacing:0.05em;text-transform:uppercase;margin-top:1px">pctile</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;position:relative">
+            <div
+              style="display:inline-flex;align-items:center;gap:4px;background:rgba(163,123,229,0.12);border:1px solid rgba(163,123,229,0.25);border-radius:20px;padding:4px 10px">
+              <span style="font-family:'Geist',sans-serif;font-size:9px;font-weight:600;color:#A37BE5">↑ Top 15%</span>
+            </div>
+            <span
+              style="font-family:'Geist',sans-serif;font-size:8px;color:#5A5550;letter-spacing:0.08em;text-transform:uppercase">Momentum</span>
+          </div>
+        </div>
+
+        <!-- Dark · Streak card -->
+        <div class="pcard" style="background:#0F0F0F;border:1px solid #1F1F1F;padding:18px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <span
+              style="font-family:'Geist',sans-serif;font-size:10px;font-weight:600;color:#7A7570;letter-spacing:0.14em;text-transform:uppercase">Streak</span>
+            <span
+              style="font-family:'Geist',sans-serif;font-size:9px;font-weight:600;color:#FF6B2B;background:rgba(255,107,43,0.12);border:1px solid rgba(255,107,43,0.25);padding:3px 9px;border-radius:20px">On
+              Fire 🔥</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:18px">
+            <span
+              style="font-family:'Sora',sans-serif;font-weight:700;font-size:48px;line-height:1;letter-spacing:-1.5px;color:#F0EDE8">6</span>
+            <span style="font-family:'Geist',sans-serif;font-size:13px;color:#7A7570;font-weight:500">weeks</span>
+          </div>
+          <div style="display:flex;gap:5px;margin-bottom:5px">
+            <div style="flex:1;height:5px;border-radius:3px;background:#A37BE5"></div>
+            <div style="flex:1;height:5px;border-radius:3px;background:#A37BE5"></div>
+            <div style="flex:1;height:5px;border-radius:3px;background:#A37BE5"></div>
+            <div style="flex:1;height:5px;border-radius:3px;background:#1F1F1F"></div>
+            <div style="flex:1;height:5px;border-radius:3px;background:#A37BE5"></div>
+            <div style="flex:1;height:5px;border-radius:3px;background:#A37BE5"></div>
+            <div style="flex:1;height:5px;border-radius:3px;background:#1F1F1F"></div>
+          </div>
+          <div style="display:flex;gap:5px">
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:8px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">M</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:8px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">T</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:8px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">W</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:8px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">T</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:8px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">F</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:8px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">S</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:8px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">S</span>
+          </div>
+        </div>
+
+        <!-- Dark · Monthly History (matches Wodlab Stats Dark) -->
+        <div class="pcard" style="background:#0F0F0F;border:1px solid #1F1F1F;padding:18px 18px 16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <span
+              style="font-family:'Geist',sans-serif;font-size:10px;font-weight:600;color:#7A7570;letter-spacing:0.14em;text-transform:uppercase">Monthly
+              History</span>
+            <span style="font-family:'Geist',sans-serif;font-size:11px;color:#7A7570">avg <span
+                style="font-family:'Sora',sans-serif;color:#A37BE5;font-weight:700">11</span> / mo</span>
+          </div>
+          <div style="display:flex;align-items:end;gap:7px;height:90px;margin-bottom:8px">
+            <div
+              style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:end;height:100%">
+              <span style="font-family:'Sora',sans-serif;font-size:11px;color:#7A7570;font-weight:600">8</span>
+              <div style="width:100%;height:55%;background:#1F1F1F;border-radius:5px"></div>
+            </div>
+            <div
+              style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:end;height:100%">
+              <span style="font-family:'Sora',sans-serif;font-size:11px;color:#7A7570;font-weight:600">10</span>
+              <div style="width:100%;height:68%;background:#1F1F1F;border-radius:5px"></div>
+            </div>
+            <div
+              style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:end;height:100%">
+              <span style="font-family:'Sora',sans-serif;font-size:11px;color:#7A7570;font-weight:600">12</span>
+              <div style="width:100%;height:80%;background:#1F1F1F;border-radius:5px"></div>
+            </div>
+            <div
+              style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:end;height:100%">
+              <span style="font-family:'Sora',sans-serif;font-size:11px;color:#7A7570;font-weight:600">9</span>
+              <div style="width:100%;height:62%;background:#1F1F1F;border-radius:5px"></div>
+            </div>
+            <div
+              style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:end;height:100%">
+              <span style="font-family:'Sora',sans-serif;font-size:11px;color:#7A7570;font-weight:600">14</span>
+              <div style="width:100%;height:92%;background:#1F1F1F;border-radius:5px"></div>
+            </div>
+            <div
+              style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:end;height:100%">
+              <span style="font-family:'Sora',sans-serif;font-size:11px;color:#A37BE5;font-weight:700">11</span>
+              <div
+                style="width:100%;height:75%;background:#A37BE5;border-radius:5px;box-shadow:0 0 16px rgba(163,123,229,0.3)">
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:7px">
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:9px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">Oct</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:9px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">Nov</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:9px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">Dec</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:9px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">Jan</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:9px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">Feb</span>
+            <span
+              style="flex:1;text-align:center;font-family:'Geist',sans-serif;font-size:9px;color:#5A5550;letter-spacing:0.06em;text-transform:uppercase">Mar</span>
+          </div>
+        </div>
+
+        <!-- Outline card removed (moved up) -->
+
+      </div>
+    </section>
+
+    <!-- ICON SET -->
+    <section class="section">
+      <div class="section-title">Icon Set · Custom Pictograms</div>
+      <p
+        style="font-family:'Geist',sans-serif;font-size:12px;color:#6B6660;line-height:1.6;margin:-8px 0 18px;max-width:680px">
+        Squircle icons with white glyphs. Each category gets a semantic color from the system: <strong
+          style="color:#7C3AED">Violet</strong> for score & brand, <strong style="color:#F59E0B">Amber</strong> for
+        activity & awards, <strong style="color:#FF6B2B">Coral</strong> for streak & intensity, <strong
+          style="color:#1A1714">Ink</strong> for neutral UI. Use these instead of emoji for any in-product surface.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+
+        <div style="background:#fff;border:1px solid #E8E4DE;border-radius:14px;padding:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#7C3AED"></span>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;color:#1A1714;letter-spacing:0.14em;text-transform:uppercase">Performance</span>
+            </div>
+            <span style="font-family:'Geist',sans-serif;font-size:9px;color:#8B8170">Score · Brand · Violet 600</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px 10px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(124,58,237,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="white" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">score</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(124,58,237,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1L12 3z" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">star</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(124,58,237,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="white" stroke-width="2" />
+                  <circle cx="12" cy="12" r="5" fill="none" stroke="white" stroke-width="2" />
+                  <circle cx="12" cy="12" r="1.5" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">goal</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(124,58,237,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M3 17l6-6 4 4 7-7" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <path d="M14 8h6v6" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">trend</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(124,58,237,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path
+                    d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3zM18 14l.7 2.3L21 17l-2.3.7L18 20l-.7-2.3L15 17l2.3-.7L18 14z"
+                    fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">new</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(124,58,237,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M12 2c3 2 5 5 5 9v4l-2 2h-6l-2-2v-4c0-4 2-7 5-9z" fill="white" />
+                  <circle cx="12" cy="10" r="1.5" fill="#7C3AED" />
+                  <path d="M9 18l-2 3 3-1M15 18l2 3-3-1" fill="white" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">boost</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E8E4DE;border-radius:14px;padding:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#F59E0B"></span>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;color:#1A1714;letter-spacing:0.14em;text-transform:uppercase">Activity</span>
+            </div>
+            <span style="font-family:'Geist',sans-serif;font-size:9px;color:#8B8170">WOD · Awards · Amber 500</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px 10px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(245,158,11,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M6 4h12v3a4 4 0 01-4 4h-4a4 4 0 01-4-4V4z" fill="white" />
+                  <path d="M3 5h3v3H5a2 2 0 01-2-2V5zM18 5h3v1a2 2 0 01-2 2h-1V5z" fill="white" />
+                  <rect x="9" y="11" width="6" height="4" fill="white" />
+                  <rect x="7" y="15" width="10" height="2" rx="1" fill="white" />
+                  <rect x="6" y="18" width="12" height="2" rx="1" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">PR</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(245,158,11,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="12" cy="14" r="6" fill="white" />
+                  <path d="M8 3l4 8 4-8h-3l-1 2-1-2H8z" fill="white" />
+                  <circle cx="12" cy="14" r="2.5" fill="#F59E0B" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">medal</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(245,158,11,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <rect x="2" y="9" width="2" height="6" rx="1" fill="white" />
+                  <rect x="20" y="9" width="2" height="6" rx="1" fill="white" />
+                  <rect x="4" y="10" width="2" height="4" fill="white" />
+                  <rect x="18" y="10" width="2" height="4" fill="white" />
+                  <rect x="6" y="11" width="12" height="2" rx="1" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">lift</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(245,158,11,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M9 5h6v2a3 3 0 003 3v1a7 7 0 01-12 0v-1a3 3 0 003-3V5z" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">kb</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(245,158,11,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="14" cy="5" r="2" fill="white" />
+                  <path d="M9 11l3-3 3 2 2 4-2 1-2-2-2 4-3-1 2-3-3-1" fill="white" />
+                  <path d="M5 14l2 1" stroke="white" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">run</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(245,158,11,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="6" cy="16" r="3.5" fill="none" stroke="white" stroke-width="2" />
+                  <circle cx="18" cy="16" r="3.5" fill="none" stroke="white" stroke-width="2" />
+                  <path d="M6 16l4-7h5l3 7M10 9l-2-3h-2" stroke="white" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">bike</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(245,158,11,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M5 8a4 4 0 014-4h2v4l4 2v4a3 3 0 01-3 3H8a3 3 0 01-3-3V8z" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">box</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(245,158,11,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="12" cy="14" r="7" fill="none" stroke="white" stroke-width="2" />
+                  <path d="M12 14V10M9 3h6M12 7V3" stroke="white" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">timer</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E8E4DE;border-radius:14px;padding:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF6B2B"></span>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;color:#1A1714;letter-spacing:0.14em;text-transform:uppercase">Status</span>
+            </div>
+            <span style="font-family:'Geist',sans-serif;font-size:9px;color:#8B8170">Streak · Intensity · Coral
+              500</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px 10px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(255,107,43,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M12 3c0 5-4 6-4 10a4 4 0 008 0c0-2-1-3-2-4 0 2-1 3-2 3 0-3 4-4 0-9z" fill="white" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">streak</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(255,107,43,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M7 14a5 5 0 0110 0c0 3-2 5-5 5s-5-2-5-5z" fill="white" />
+                  <path d="M9 4l1 3M12 3v3M15 4l-1 3" stroke="white" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">grit</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(255,107,43,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M3 8l3 8h12l3-8-5 3-4-6-4 6-5-3z" fill="white" />
+                  <rect x="5" y="17" width="14" height="2" rx="1" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">win</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(255,107,43,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path
+                    d="M5 14V8a2 2 0 014 0v6M9 12V6a2 2 0 014 0v6M13 12V8a2 2 0 014 0v8a4 4 0 01-4 4H8a4 4 0 01-4-4v-2"
+                    stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">hype</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(255,107,43,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M6 9a3 3 0 013-3h6a3 3 0 013 3v6a4 4 0 01-4 4h-4a4 4 0 01-4-4V9z" fill="white" />
+                  <path d="M9 9V7M12 9V6M15 9V7" stroke="#FF6B2B" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">fist</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(255,107,43,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">like</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(255,107,43,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M5 11a7 7 0 0114 0v3l-2 2v3h-3v-2h-4v2H7v-3l-2-2v-3z" fill="white" />
+                  <circle cx="9" cy="11" r="1.5" fill="#FF6B2B" />
+                  <circle cx="15" cy="11" r="1.5" fill="#FF6B2B" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">tough</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(255,107,43,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M9 4h7l-7 8h7M5 13h6l-6 7h6" stroke="white" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">rest</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border:1px solid #E8E4DE;border-radius:14px;padding:20px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#1A1714"></span>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;color:#1A1714;letter-spacing:0.14em;text-transform:uppercase">System</span>
+            </div>
+            <span style="font-family:'Geist',sans-serif;font-size:9px;color:#8B8170">UI · Navigation · Ink 900</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px 10px">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="white" stroke-width="2" />
+                  <path d="M4 10h16M9 3v4M15 3v4" stroke="white" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="12" cy="14" r="1.5" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">cal</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <rect x="4" y="14" width="3" height="6" rx="1" fill="white" />
+                  <rect x="10" y="9" width="3" height="11" rx="1" fill="white" />
+                  <rect x="16" y="5" width="3" height="15" rx="1" fill="white" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">stats</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M5 16V11a7 7 0 0114 0v5l2 2H3l2-2z" fill="white" />
+                  <path d="M10 19a2 2 0 004 0" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">notif</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="3" fill="white" />
+                  <path
+                    d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"
+                    stroke="white" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">set</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="6" fill="none" stroke="white" stroke-width="2.5" />
+                  <path d="M16 16l5 5" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">search</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M12 3a6 6 0 016 6c0 5-6 12-6 12s-6-7-6-12a6 6 0 016-6z" fill="white" />
+                  <circle cx="12" cy="9" r="2" fill="#1A1714" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">box</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="4" fill="white" />
+                  <path d="M4 21c0-4 4-7 8-7s8 3 8 7" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">user</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="9" cy="9" r="3" fill="white" />
+                  <circle cx="17" cy="10" r="2.5" fill="white" />
+                  <path d="M3 19c0-3 3-5 6-5s6 2 6 5M14 19c0-2 2-4 4-4s4 2 4 4" fill="white" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">group</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v9a2 2 0 01-2 2h-7l-4 3v-3H6a2 2 0 01-2-2V6z" fill="white" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">chat</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <circle cx="6" cy="12" r="2.5" fill="white" />
+                  <circle cx="18" cy="6" r="2.5" fill="white" />
+                  <circle cx="18" cy="18" r="2.5" fill="white" />
+                  <path d="M8 11l8-4M8 13l8 4" stroke="white" stroke-width="2" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">share</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <path d="M5 12l4 4 10-10" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span
+                style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">check</span>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <div
+                style="width:48px;height:48px;border-radius:14px;background:#1A1714;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px -2px rgba(26,23,20,0.35)">
+                <svg width="24" height="24" viewBox="0 0 24 24">
+                  <rect x="6" y="2" width="12" height="20" rx="3" fill="white" />
+                  <rect x="9" y="5" width="6" height="9" rx="1" fill="#1A1714" />
+                  <circle cx="12" cy="18" r="1.2" fill="#1A1714" />
+                </svg>
+              </div>
+              <span style="font-family:'Geist',sans-serif;font-size:9px;color:#6B6660;letter-spacing:0.04em">app</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- In Context -->
+      <div style="margin-top:18px;background:#FAF8F5;border:1px solid #E8E4DE;border-radius:14px;padding:20px">
+        <div
+          style="font-family:'Geist',sans-serif;font-size:10px;font-weight:700;color:#1A1714;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:16px">
+          In Context · As Seen on Stats Card</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+
+          <!-- Score · Violet -->
+          <div
+            style="background:#fff;border:1px solid #E8E4DE;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+            <div
+              style="width:56px;height:56px;border-radius:16px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -6px rgba(124,58,237,0.45)">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="white" />
+              </svg>
+            </div>
+            <div>
+              <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#1A1714">Wodlab Score</div>
+              <div style="font-family:'Geist',sans-serif;font-size:10px;color:#8B8170;margin-top:2px">Violet · Brand
+                mark</div>
+            </div>
+          </div>
+
+          <!-- This Month · Violet calendar -->
+          <div
+            style="background:#fff;border:1px solid #E8E4DE;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+            <div
+              style="width:56px;height:56px;border-radius:16px;background:#7C3AED;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -6px rgba(124,58,237,0.45)">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="white" stroke-width="2" />
+                <path d="M4 10h16M9 3v4M15 3v4" stroke="white" stroke-width="2" stroke-linecap="round" />
+                <circle cx="12" cy="14" r="1.5" fill="white" />
+              </svg>
+            </div>
+            <div>
+              <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#1A1714">This Month</div>
+              <div style="font-family:'Geist',sans-serif;font-size:10px;color:#8B8170;margin-top:2px">Violet · Activity
+              </div>
+            </div>
+          </div>
+
+          <!-- Lifetime · Amber trophy -->
+          <div
+            style="background:#fff;border:1px solid #E8E4DE;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+            <div
+              style="width:56px;height:56px;border-radius:16px;background:#F59E0B;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -6px rgba(245,158,11,0.45)">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M6 4h12v3a4 4 0 01-4 4h-4a4 4 0 01-4-4V4z" fill="white" />
+                <path d="M3 5h3v3H5a2 2 0 01-2-2V5zM18 5h3v1a2 2 0 01-2 2h-1V5z" fill="white" />
+                <rect x="9" y="11" width="6" height="4" fill="white" />
+                <rect x="7" y="15" width="10" height="2" rx="1" fill="white" />
+                <rect x="6" y="18" width="12" height="2" rx="1" fill="white" />
+              </svg>
+            </div>
+            <div>
+              <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#1A1714">Lifetime</div>
+              <div style="font-family:'Geist',sans-serif;font-size:10px;color:#8B8170;margin-top:2px">Amber · PRs &
+                Awards</div>
+            </div>
+          </div>
+
+          <!-- Streak · Coral flame -->
+          <div
+            style="background:#fff;border:1px solid #E8E4DE;border-radius:14px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+            <div
+              style="width:56px;height:56px;border-radius:16px;background:#FF6B2B;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -6px rgba(255,107,43,0.45)">
+              <svg width="28" height="28" viewBox="0 0 24 24">
+                <path d="M12 3c0 5-4 6-4 10a4 4 0 008 0c0-2-1-3-2-4 0 2-1 3-2 3 0-3 4-4 0-9z" fill="white" />
+              </svg>
+            </div>
+            <div>
+              <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:#1A1714">Streak</div>
+              <div style="font-family:'Geist',sans-serif;font-size:10px;color:#8B8170;margin-top:2px">Coral · On Fire
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESSIBILITY -->
+    <section class="section">
+      <div class="section-title">Accessibility · Contrast on Violet 600</div>
+      <div class="a11y-grid">
+        <div class="a11y-row" style="background:#7C3AED;color:#fff">
+          <div class="text-block">
+            <div class="ttl">White on Violet 600</div>
+            <div class="sub">Body & headlines</div>
+          </div>
+          <span class="ratio">7.2:1 AAA</span>
+        </div>
+        <div class="a11y-row" style="background:#7C3AED;color:#F0E8FB">
+          <div class="text-block">
+            <div class="ttl">Violet 100 on Violet 600</div>
+            <div class="sub">Subtle secondary text</div>
+          </div>
+          <span class="ratio">5.6:1 AA</span>
+        </div>
+        <div class="a11y-row" style="background:#F5F1FB;color:#3B1B7A">
+          <div class="text-block">
+            <div class="ttl">Violet 900 on Violet 50</div>
+            <div class="sub">Tinted card text</div>
+          </div>
+          <span class="ratio" style="background:rgba(0,0,0,0.08);color:#3B1B7A">11.4:1 AAA</span>
+        </div>
+        <div class="a11y-row" style="background:#FFFFFF;color:#7C3AED;border:1px solid #E8E4DE">
+          <div class="text-block">
+            <div class="ttl" style="color:#7C3AED">Violet 600 on White</div>
+            <div class="sub" style="color:#8B8170">Links & accents</div>
+          </div>
+          <span class="ratio" style="background:#F0E8FB;color:#7C3AED">7.2:1 AAA</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section class="section">
+      <div class="section-title">Typography · Type System</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+        <!-- Display: Syne -->
+        <div
+          style="background:#FFFFFF;border:1px solid #E8E4DE;border-radius:18px;padding:24px;position:relative;overflow:hidden">
+          <div
+            style="position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%, rgba(124,58,237,0.07) 0%, transparent 60%);pointer-events:none">
+          </div>
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative">
+            <span
+              style="font-size:10px;font-weight:600;color:#7C3AED;letter-spacing:0.14em;text-transform:uppercase">Display
+              · Numbers</span>
+            <span style="font-family:'Geist Mono',monospace;font-size:10px;color:#8B8170">Sora 700</span>
+          </div>
+          <div
+            style="font-family:'Sora',sans-serif;font-weight:700;font-size:88px;line-height:0.95;letter-spacing:-3px;color:#1A1714;position:relative">
+            639</div>
+          <div
+            style="font-family:'Sora',sans-serif;font-weight:600;font-size:42px;line-height:1;letter-spacing:-1.5px;color:#1A1714;margin-top:14px;position:relative">
+            247 · 11 · 6</div>
+          <div
+            style="margin-top:18px;padding-top:14px;border-top:1px solid #F0EBE3;display:flex;justify-content:space-between;font-size:11px;color:#6B6660;position:relative">
+            <span>Wodlab Score · Streak weeks · Stat values</span>
+            <span style="font-family:'Geist Mono',monospace;color:#7C3AED">font-display</span>
+          </div>
+        </div>
+
+        <!-- Body: Geist -->
+        <div style="background:#FFFFFF;border:1px solid #E8E4DE;border-radius:18px;padding:24px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+            <span
+              style="font-size:10px;font-weight:600;color:#7C3AED;letter-spacing:0.14em;text-transform:uppercase">Body ·
+              UI Text</span>
+            <span style="font-family:'Geist Mono',monospace;font-size:10px;color:#8B8170">Geist 400–700</span>
+          </div>
+          <div
+            style="font-family:'Geist',sans-serif;font-weight:700;font-size:28px;letter-spacing:-0.5px;color:#1A1714;line-height:1.1;margin-bottom:10px">
+            Welcome back, Ana</div>
+          <div
+            style="font-family:'Geist',sans-serif;font-weight:500;font-size:14px;color:#6B6660;line-height:1.5;margin-bottom:14px">
+            Better than 58% of athletes this month. Your momentum is building fast.</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span
+              style="font-family:'Geist',sans-serif;font-size:10px;font-weight:600;color:#AAA5A0;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid #DDD8D2">Consistency</span>
+            <span
+              style="font-family:'Geist',sans-serif;font-size:10px;font-weight:600;color:#AAA5A0;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid #DDD8D2">PRs</span>
+            <span
+              style="font-family:'Geist',sans-serif;font-size:10px;font-weight:600;color:#AAA5A0;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:20px;border:1px solid #DDD8D2">Activity</span>
+          </div>
+          <div
+            style="margin-top:18px;padding-top:14px;border-top:1px solid #F0EBE3;display:flex;justify-content:space-between;font-size:11px;color:#6B6660">
+            <span>Headlines · Body · Labels · Captions</span>
+            <span style="font-family:'Geist Mono',monospace;color:#7C3AED">font-sans</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Type scale -->
+      <div style="background:#FFFFFF;border:1px solid #E8E4DE;border-radius:16px;overflow:hidden">
+        <div
+          style="display:grid;grid-template-columns:90px 100px 1fr 140px;gap:18px;padding:14px 20px;background:#FAF8F5;border-bottom:1px solid #F0EBE3;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#6B6660;font-weight:600">
+          <div>Token</div>
+          <div>Family</div>
+          <div>Sample</div>
+          <div>Tailwind / Spec</div>
+        </div>
+        <div
+          style="display:grid;grid-template-columns:90px 100px 1fr 140px;gap:18px;padding:18px 20px;border-bottom:1px solid #F0EBE3;align-items:center">
+          <div style="font-weight:600;color:#1A1714;font-size:12px">display</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#7C3AED">Sora 700</div>
+          <div
+            style="font-family:'Sora',sans-serif;font-weight:700;font-size:56px;line-height:1;letter-spacing:-2px;color:#1A1714">
+            639</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#1A1714">text-6xl<br /><span
+              style="color:#8B8170">tracking-tighter</span></div>
+        </div>
+        <div
+          style="display:grid;grid-template-columns:90px 100px 1fr 140px;gap:18px;padding:18px 20px;border-bottom:1px solid #F0EBE3;align-items:center">
+          <div style="font-weight:600;color:#1A1714;font-size:12px">numeric</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#7C3AED">Sora 600</div>
+          <div
+            style="font-family:'Sora',sans-serif;font-weight:600;font-size:38px;line-height:1;letter-spacing:-1px;color:#1A1714">
+            247 workouts</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#1A1714">text-4xl<br /><span
+              style="color:#8B8170">tracking-tight</span></div>
+        </div>
+        <div
+          style="display:grid;grid-template-columns:90px 100px 1fr 140px;gap:18px;padding:18px 20px;border-bottom:1px solid #F0EBE3;align-items:center">
+          <div style="font-weight:600;color:#1A1714;font-size:12px">headline</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#7C3AED">Geist 700</div>
+          <div
+            style="font-family:'Geist',sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.5px;color:#1A1714">
+            Welcome back, Ana</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#1A1714">text-2xl<br /><span
+              style="color:#8B8170">font-bold</span></div>
+        </div>
+        <div
+          style="display:grid;grid-template-columns:90px 100px 1fr 140px;gap:18px;padding:18px 20px;border-bottom:1px solid #F0EBE3;align-items:center">
+          <div style="font-weight:600;color:#1A1714;font-size:12px">body</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#7C3AED">Geist 400</div>
+          <div style="font-family:'Geist',sans-serif;font-weight:400;font-size:14px;color:#1A1714">Better than 58% of
+            athletes this month.</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#1A1714">text-sm<br /><span
+              style="color:#8B8170">font-normal</span></div>
+        </div>
+        <div
+          style="display:grid;grid-template-columns:90px 100px 1fr 140px;gap:18px;padding:18px 20px;border-bottom:1px solid #F0EBE3;align-items:center">
+          <div style="font-weight:600;color:#1A1714;font-size:12px">label</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#7C3AED">Geist 600</div>
+          <div
+            style="font-family:'Geist',sans-serif;font-weight:600;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#AAA5A0">
+            Wodlab Score · This Month · Streak</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#1A1714">text-[10px]<br /><span
+              style="color:#8B8170">tracking-widest</span></div>
+        </div>
+        <div
+          style="display:grid;grid-template-columns:90px 100px 1fr 140px;gap:18px;padding:18px 20px;align-items:center">
+          <div style="font-weight:600;color:#1A1714;font-size:12px">caption</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#7C3AED">Geist 500</div>
+          <div style="font-family:'Geist',sans-serif;font-weight:500;font-size:11px;color:#6B6660">avg 11 / mo ·
+            Building Fast · pctile</div>
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;color:#1A1714">text-xs<br /><span
+              style="color:#8B8170">font-medium</span></div>
+        </div>
+      </div>
+
+      <!-- Usage rules -->
+      <div
+        style="margin-top:20px;background:#F5F1FB;border:1px solid #E5DBF5;border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div>
+          <div
+            style="font-size:10px;font-weight:600;color:#7C3AED;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">
+            When to use Sora</div>
+          <ul style="list-style:none;font-size:12px;color:#3B1B7A;line-height:1.7">
+            <li>· Score, métricas y números grandes (≥32px)</li>
+            <li>· Hero stats & celebraciones</li>
+            <li>· Streak weeks, classes count, workouts</li>
+          </ul>
+        </div>
+        <div>
+          <div
+            style="font-size:10px;font-weight:600;color:#7C3AED;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px">
+            When to use Geist</div>
+          <ul style="list-style:none;font-size:12px;color:#3B1B7A;line-height:1.7">
+            <li>· Headlines, body y todo el UI text</li>
+            <li>· Labels, captions, pills, nav</li>
+            <li>· Todo lo que no sea un número display</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOKENS TABLE -->
+    <section class="section">
+      <div class="section-title">Tokens · Quick Reference</div>
+      <div class="tokens">
+        <div class="tok-row head">
+          <div></div>
+          <div>Token</div>
+          <div>Hex</div>
+          <div>Tailwind</div>
+          <div>Use</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#7C3AED"></div>
+          <div class="tok-name">primary</div>
+          <div class="tok-hex">#7C3AED</div>
+          <div class="tok-tw">violet-600</div>
+          <div class="tok-use">Acento principal, CTAs, focus, score</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#A37BE5"></div>
+          <div class="tok-name">primary-soft</div>
+          <div class="tok-hex">#A37BE5</div>
+          <div class="tok-tw">violet-400</div>
+          <div class="tok-use">Estados hover, gráficos secundarios</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#F0E8FB"></div>
+          <div class="tok-name">primary-50</div>
+          <div class="tok-hex">#F0E8FB</div>
+          <div class="tok-tw">violet-100</div>
+          <div class="tok-use">Pills, badges, fondos hover</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#FAF8F5"></div>
+          <div class="tok-name">canvas</div>
+          <div class="tok-hex">#FAF8F5</div>
+          <div class="tok-tw">stone-50</div>
+          <div class="tok-use">Fondo principal de la app</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#FFFFFF;border:1px solid #E8E4DE"></div>
+          <div class="tok-name">surface</div>
+          <div class="tok-hex">#FFFFFF</div>
+          <div class="tok-tw">white</div>
+          <div class="tok-use">Cards primarias, elevación</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#F5F1FB"></div>
+          <div class="tok-name">surface-tinted</div>
+          <div class="tok-hex">#F5F1FB</div>
+          <div class="tok-tw">violet-50</div>
+          <div class="tok-use">Cards destacadas con personalidad</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#E8E4DE"></div>
+          <div class="tok-name">border</div>
+          <div class="tok-hex">#E8E4DE</div>
+          <div class="tok-tw">stone-200</div>
+          <div class="tok-use">Divisores, bordes de cards</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#1A1714"></div>
+          <div class="tok-name">text</div>
+          <div class="tok-hex">#1A1714</div>
+          <div class="tok-tw">stone-900</div>
+          <div class="tok-use">Texto principal, números grandes</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#6B6660"></div>
+          <div class="tok-name">text-muted</div>
+          <div class="tok-hex">#6B6660</div>
+          <div class="tok-tw">stone-500</div>
+          <div class="tok-use">Texto secundario, descripciones</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#B8AE9D"></div>
+          <div class="tok-name">text-subtle</div>
+          <div class="tok-hex">#B8AE9D</div>
+          <div class="tok-tw">stone-400</div>
+          <div class="tok-use">Etiquetas, captions</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#FF6B3D"></div>
+          <div class="tok-name">flame</div>
+          <div class="tok-hex">#FF6B3D</div>
+          <div class="tok-tw">orange-500</div>
+          <div class="tok-use">Streak, momentum, fuego</div>
+        </div>
+        <div class="tok-row">
+          <div class="tok-dot" style="background:#10B981"></div>
+          <div class="tok-name">success</div>
+          <div class="tok-hex">#10B981</div>
+          <div class="tok-tw">emerald-500</div>
+          <div class="tok-use">PRs, hitos, valores positivos</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+
+</html>
